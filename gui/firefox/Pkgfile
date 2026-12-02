@@ -18,13 +18,15 @@ run=(pulseaudio gstreamer gstreamer-plugins-base gstreamer-plugins-good
 
 
 name=firefox
-version=161.0
+version=161.0.1
 
 locale_version=$version
 
 source=(0001-Install-under-remoting-name.patch
         firefox.desktop
         https://archive.mozilla.org/pub/firefox/releases/$version/source/$name-$version.source.tar.xz)
+
+PKGMK_KEEP_SOURCES="no"
 
 pack_remove_locale() {
 
