@@ -1,0 +1,84 @@
+description="Truly independent Web Browser"
+url="https://ladybird.org"
+
+license="BSD-2-Clause"
+
+packager="tnut <tnut@nutyx.org>"
+contributors="Ali Mohammad Pur, Spiky"
+
+name=ladybird
+version=2026.48.2
+
+makedepends=(ffmpeg xorg-fontconfig glib xorg-libdrm mesa pulseaudio libxcb
+             qt6-base qt6-multimedia qt6-positioning ttf-liberation pipewire
+             vulkan-icd-loader wayland xcb-util-wm git autoconf-archive)
+
+source=(gcc-build.patch
+        hb-fc-whole-archive.patch
+        https://github.com/LadybirdBrowser/ladybird.git)
+
+prepare() {
+  mv $name-$version $name
+  export VCPKG_ROOT="$SRC/vcpkg"
+  export VCPKG_DISABLE_METRICS="true"
+  unset CARGO_TARGET_DIR
+  export RUSTUP_TOOLCHAIN="$(sed -n 's/^channel = "\(.*\)"/\1/p' ladybird/rust-toolchain.toml)"
+
+  
+  git clone https://github.com/microsoft/vcpkg.git
+  cd vcpkg
+  git checkout 8f363bdc11359ede4bc51e5eb32a2617538049c8
+  cd -
+
+   local use_linker=
+   if ! echo $'#if defined(__clang__)\nWE ARE ON CLANG\n#endif' | "${CC:-/usr/bin/cc}" -E - | grep -q 'WE ARE ON CLANG'; then
+     echo "Disabling LTO on Release build with GCC"
+   fi
+   patch ladybird/UI/Qt/CMakeLists.txt < hb-fc-whole-archive.patch
+   patch ladybird/Meta/CMake/compile_options.cmake < gcc-build.patch
+
+   sed -i 's/set(RUSTC_TARGET_FLAGS -Dwarnings /set(RUSTC_TARGET_FLAGS /' \
+      ladybird/Meta/CMake/rust_crate.cmake
+   grep -q 'set(RUSTC_TARGET_FLAGS \${' ladybird/Meta/CMake/rust_crate.cmake
+
+   "${VCPKG_ROOT}/bootstrap-vcpkg.sh" -disableMetrics
+
+
+     cmake \
+    --preset Release \
+    -B build \
+    -S ladybird \
+    -DBUILD_SHARED_LIBS=OFF \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DLADYBIRD_VERSION="$version" \
+    $use_linker \
+    -DLADYBIRD_VCPKG_TYPE=distribution \
+    -DCMAKE_INSTALL_PREFIX='/opt/ladybird' \
+    -DCMAKE_TOOLCHAIN_FILE="${VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake" \
+    -DENABLE_INSTALL_HEADERS=OFF \
+    -GNinja \
+    -Wno-dev
+
+
+}
+build() {
+
+unset CARGO_TARGET_DIR
+
+cmake --build build
+}
+
+package() {
+  local _component
+  for _component in ladybird_Runtime ladybird_SystemIntegration js wasm; do
+    DESTDIR=$PKG cmake --install build --component "${_component}"
+  done
+  ln -s /opt/ladybird/bin/js $PKG/usr/bin/js
+  ln -s /opt/ladybird/bin/wasm $PKG/usr/bin/wasm
+
+  find $PKG -name '*.a' -delete
+  find $PKG -name '*.cmake' -delete
+
+  install -Dm644 ladybird/LICENSE -t "$PKG/usr/share/licenses/${pkgname}/"
+
+}
