@@ -2,9 +2,9 @@ drwxr-xr-x	root/root	opt/
 drwxr-xr-x	root/root	opt/ladybird/
 -rw-r--r--	root/root	opt/ladybird/COMMIT
 drwxr-xr-x	root/root	opt/ladybird/bin/
--rwxr-xr-x	root/root	opt/ladybird/bin/Ladybird
--rwxr-xr-x	root/root	opt/ladybird/bin/WebDriver
 -rwxr-xr-x	root/root	opt/ladybird/bin/js
+-rwxr-xr-x	root/root	opt/ladybird/bin/ladybird
+-rwxr-xr-x	root/root	opt/ladybird/bin/ladybird-driver
 -rwxr-xr-x	root/root	opt/ladybird/bin/wasm
 drwxr-xr-x	root/root	opt/ladybird/lib/
 lrwxrwxrwx	root/root	opt/ladybird/lib/libavcodec-ladybird.so.63 -> libavcodec-ladybird.so.63.1.102
@@ -28,16 +28,17 @@ lrwxrwxrwx	root/root	opt/ladybird/lib/libswresample-ladybird.so.7 -> libswresamp
 lrwxrwxrwx	root/root	opt/ladybird/lib/libunistring.so.5 -> libunistring.so.5.1.0
 -rwxr-xr-x	root/root	opt/ladybird/lib/libunistring.so.5.1.0
 drwxr-xr-x	root/root	opt/ladybird/libexec/
--rwxr-xr-x	root/root	opt/ladybird/libexec/AudioServer
--rwxr-xr-x	root/root	opt/ladybird/libexec/Compositor
--rwxr-xr-x	root/root	opt/ladybird/libexec/Hub
--rwxr-xr-x	root/root	opt/ladybird/libexec/ImageDecoder
--rwxr-xr-x	root/root	opt/ladybird/libexec/MediaServer
--rwxr-xr-x	root/root	opt/ladybird/libexec/RequestServer
--rwxr-xr-x	root/root	opt/ladybird/libexec/SystemProbe
--rwxr-xr-x	root/root	opt/ladybird/libexec/VideoDecoderServer
--rwxr-xr-x	root/root	opt/ladybird/libexec/WebContent
--rwxr-xr-x	root/root	opt/ladybird/libexec/WebRTCClient
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-audio
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-camera
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-gpu
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-hub
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-image
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-media
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-net
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-probe
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-render
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-video
+-rwxr-xr-x	root/root	opt/ladybird/libexec/ladybird-webrtc
 drwxr-xr-x	root/root	opt/ladybird/share/
 drwxr-xr-x	root/root	opt/ladybird/share/Lagom/
 drwxr-xr-x	root/root	opt/ladybird/share/Lagom/fonts/
@@ -213,7 +214,7 @@ drwxr-xr-x	root/root	opt/ladybird/share/Lagom/themes/
 drwxr-xr-x	root/root	usr/
 drwxr-xr-x	root/root	usr/bin/
 lrwxrwxrwx	root/root	usr/bin/js -> /opt/ladybird/bin/js
-lrwxrwxrwx	root/root	usr/bin/ladybird -> /opt/ladybird/bin/Ladybird
+lrwxrwxrwx	root/root	usr/bin/ladybird -> /opt/ladybird/bin/ladybird
 lrwxrwxrwx	root/root	usr/bin/wasm -> /opt/ladybird/bin/wasm
 drwxr-xr-x	root/root	usr/share/
 drwxr-xr-x	root/root	usr/share/applications/

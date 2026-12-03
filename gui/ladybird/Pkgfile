@@ -7,7 +7,7 @@ packager="tnut <tnut@nutyx.org>"
 contributors="Ali Mohammad Pur, Spiky"
 
 name=ladybird
-version=2026.48.2
+version=2026.49.0
 
 makedepends=(ffmpeg xorg-fontconfig glib xorg-libdrm mesa pulseaudio libxcb
              qt6-base qt6-multimedia qt6-positioning ttf-liberation pipewire
@@ -27,7 +27,7 @@ prepare() {
   
   git clone https://github.com/microsoft/vcpkg.git
   cd vcpkg
-  git checkout 8f363bdc11359ede4bc51e5eb32a2617538049c8
+  git checkout 944dee83774536dd280cf459f41989584b9ef86a
   cd -
 
    local use_linker=
@@ -49,6 +49,7 @@ prepare() {
     -B build \
     -S ladybird \
     -DBUILD_SHARED_LIBS=OFF \
+    -DBUILD_TESTING=OFF \
     -DCMAKE_BUILD_TYPE=Release \
     -DLADYBIRD_VERSION="$version" \
     $use_linker \
