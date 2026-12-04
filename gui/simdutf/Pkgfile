@@ -1,0 +1,29 @@
+name=simdutf
+version=9.3.3
+
+description='Unicode routines (UTF8, UTF16, UTF32) and Base64'
+url='https://$name.github.io/$name/'
+
+license="Apache-2.0 OR MIT"
+
+packager="tnut <tnut@nutyx.org>"
+contributors="Spiky, George Hu"
+
+makedepends=(git cmake)
+tag=v$version
+source=(https://github.com/$name/$name.git)
+
+build() {
+
+  cmake -B build \
+  -S $name-$version \
+  -D CMAKE_BUILD_TYPE=None   \
+  -D CMAKE_INSTALL_PREFIX=/usr \
+  -D BUILD_SHARED_LIBS=ON    \
+  -D SIMDUTF_CXX_STANDARD=20 \
+
+  cmake --build build
+
+  DESTDIR=$PKG cmake --install build
+  install -Dm644 $name-$version/LICENSE-MIT -t $PKG/usr/share/licenses/$name/
+}
